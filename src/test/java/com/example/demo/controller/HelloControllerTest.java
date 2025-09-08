@@ -27,8 +27,10 @@ public class HelloControllerTest {
     public void helloEndpointReturns200AndMessage() throws Exception {
         when(helloService.getHello()).thenReturn(new HelloResponse("Hello from Spring Boot!", 200));
 
+        String expectedJson = "{\"message\":\"Hello from Spring Boot!\",\"code\":200}";
+
         mockMvc.perform(get("/api/hello"))
-            .andExpect(status().isOk())
-            .andExpect(content().json("{"message":"Hello from Spring Boot!","code":200}"));
+                .andExpect(status().isOk())
+                .andExpect(content().json(expectedJson));
     }
 }
